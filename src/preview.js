@@ -1,5 +1,6 @@
 // Exported YAML preview: syntax highlighting, line numbers and in-panel search (Ctrl+F).
 import { h } from './ui.js';
+import { icon } from './icons.js';
 
 // ---------- Highlighter ----------
 
@@ -136,12 +137,12 @@ export function createPreview(root, { onClose, onCopy }) {
   root.replaceChildren(
     h('div', { class: 'preview-head' },
       h('strong', {}, 'Exported file preview'),
-      h('button', { type: 'button', class: 'link', onclick: () => onCopy(text) }, 'Copy'),
-      h('button', { type: 'button', class: 'link', onclick: onClose }, 'Close')),
+      h('button', { type: 'button', class: 'btn btn-small btn-ghost', onclick: () => onCopy(text) }, icon('copy'), 'Copy'),
+      h('button', { type: 'button', class: 'btn btn-small btn-ghost btn-icon', 'aria-label': 'Close preview', title: 'Close', onclick: onClose }, icon('x'))),
     h('div', { class: 'preview-find' },
       input, count,
-      h('button', { type: 'button', class: 'btn btn-small', 'aria-label': 'Previous match', title: 'Previous (Shift+Enter)', onclick: () => step(-1) }, '↑'),
-      h('button', { type: 'button', class: 'btn btn-small', 'aria-label': 'Next match', title: 'Next (Enter)', onclick: () => step(1) }, '↓')),
+      h('button', { type: 'button', class: 'btn btn-small btn-icon', 'aria-label': 'Previous match', title: 'Previous (Shift+Enter)', onclick: () => step(-1) }, icon('chevron-up')),
+      h('button', { type: 'button', class: 'btn btn-small btn-icon', 'aria-label': 'Next match', title: 'Next (Enter)', onclick: () => step(1) }, icon('chevron-down'))),
     scroller,
   );
 

@@ -1,31 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
     <title>Archipelago Configurator</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%225%22 fill=%22%23e8a33d%22/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%232f6f5e%22/%3E%3Crect x=%224%22 y=%224%22 width=%228%22 height=%222%22 fill=%22%23faf8f4%22/%3E%3Crect x=%224%22 y=%227%22 width=%228%22 height=%222%22 fill=%22%23faf8f4%22/%3E%3Crect x=%224%22 y=%2210%22 width=%225%22 height=%222%22 fill=%22%23faf8f4%22/%3E%3C/svg%3E" />
+    <script>
+      // Apply the saved or system theme before first paint.
+      document.documentElement.dataset.theme = localStorage.getItem('ap-config-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    </script>
   </head>
   <body>
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span><strong>Archipelago</strong> Configurator</span>
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">Archipelago <span>Configurator</span></span>
       </div>
-      <div class="seg seg-lg" id="view-switch" role="group" aria-label="Interface mode" hidden>
+      <div class="seg" id="view-switch" role="group" aria-label="Interface mode" hidden>
         <button type="button" data-view="simple" title="Step by step, a few options at a time">Simple</button>
         <button type="button" data-view="advanced" title="Every option on one page, with weights">Advanced</button>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn" id="btn-open">Open YAML</button>
-        <button type="button" class="btn" id="btn-preview" disabled>YAML preview</button>
-        <button type="button" class="btn btn-primary" id="btn-export" disabled>Export</button>
+        <button type="button" class="btn btn-ghost btn-icon" id="btn-theme"></button>
+        <button type="button" class="btn" id="btn-open" title="Open a YAML file"><span class="btn-label">Open YAML</span></button>
+        <button type="button" class="btn" id="btn-preview" aria-pressed="false" title="Show the exported YAML" disabled><span class="btn-label">YAML preview</span></button>
+        <button type="button" class="btn btn-primary" id="btn-export" title="Download the YAML file" disabled><span class="btn-label">Export</span></button>
       </div>
       <input type="file" id="file-input" accept=".yaml,.yml,.txt" hidden />
     </header>
     <main id="app"></main>
-    <div class="drop-overlay" id="drop-overlay"><div>Drop your YAML file</div></div>
-    <aside class="preview" id="preview" hidden></aside>
+    <div class="drop-overlay" id="drop-overlay"><div class="drop-overlay-box">Drop your YAML file</div></div>
+    <aside class="preview" id="preview" aria-label="Exported YAML preview" hidden></aside>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

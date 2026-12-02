@@ -236,5 +236,8 @@ export function isModified(opt) {
 /** Libellé lisible d'une valeur de choix. */
 export function choiceLabel(opt, key) {
   if (opt.kind === 'toggle') return key === 'true' ? 'On' : 'Off';
-  return randomLabel(key) || opt.labels[key] || (isNumericKey(key) ? String(key) : humanize(key));
+  // Descriptions often repeat the raw key (« triforce_door: … ») : on l'humanise aussi.
+  const label = opt.labels[key];
+  const text = randomLabel(key) || (label && !label.includes('_') ? label : null) || (isNumericKey(key) ? String(key) : humanize(key));
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
