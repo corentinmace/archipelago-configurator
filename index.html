@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archipelago Configurator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%225%22 fill=%22%23e8a33d%22/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>Archipelago</strong> Configurator</span>
+      </div>
+      <div class="seg seg-lg" id="view-switch" role="group" aria-label="Interface mode" hidden>
+        <button type="button" data-view="simple" title="Step by step, a few options at a time">Simple</button>
+        <button type="button" data-view="advanced" title="Every option on one page, with weights">Advanced</button>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="btn-open">Open YAML</button>
+        <button type="button" class="btn" id="btn-preview" disabled>YAML preview</button>
+        <button type="button" class="btn btn-primary" id="btn-export" disabled>Export</button>
+      </div>
+      <input type="file" id="file-input" accept=".yaml,.yml,.txt" hidden />
+    </header>
+    <main id="app"></main>
+    <div class="drop-overlay" id="drop-overlay"><div>Drop your YAML file</div></div>
+    <aside class="preview" id="preview" hidden></aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
